@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tensor Protocol by TensorBoy – AI Hackathons, Internships & Secret Drops</title>
+    <meta name="description" content="Join Tensor Protocol: weekly AI breakthroughs, top hackathons, internships & underground tools—handpicked by TensorBoy, 50+ hackathon judge & ML engineer." />
+    <meta name="keywords" content="AI hackathons, AI internships, TensorBoy, Tensor Protocol, ML engineer newsletter, AI tools, underground AI leaks, hackathon tips" />
+    <meta name="author" content="TensorBoy" />
+
+    <meta property="og:title" content="Tensor Protocol by TensorBoy – AI Hackathons, Internships & Secret Drops" />
+    <meta property="og:description" content="AI hackathons, AI internships, TensorBoy, Tensor Protocol, ML engineer newsletter, AI tools, underground AI leaks, hackathon tips" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Updated favicon with strong cache-busting timestamp -->
+    <!-- <link rel="icon" type="image/jpeg" href="/favicon.jpeg" /> -->
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/logo.jpg" />
+    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
+
+
+    <!-- Security-related meta tags -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.gpteng.co https://vercel.live 'unsafe-inline'; frame-src 'self' https://vercel.live; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lovable.dev; connect-src 'self' http://localhost:5000 https://yoxktdzthnctglkwuvef.supabase.co https://newsletter-backend-eight.vercel.app/add-subscriber https://yoxktdzthnctglkwuvef.supabase.co/storage/v1 https://yoxktdzthnctglkwuvef.supabase.co/realtime/v1 https://tensorboy-newsletter.onrender.com;">
+
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <script type="module" crossorigin src="/assets/index-fBN3W1A2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C9jv29Iu.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
+    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
+  </body>
+</html>
