@@ -15,10 +15,32 @@
   --black-50: rgba(0, 0, 0, 0.5);
   --black-80: rgba(0, 0, 0, 0.8);
 }
+.space-mono-regular {
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
 
+.space-mono-bold {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.space-mono-regular-italic {
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.space-mono-bold-italic {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-style: italic;
+}
 body {
+  font-family: 'Space Mono';
   margin: 0;
-  font-family: 'Courier New', Courier, monospace;
   color: white;
   background-color: black;
 }
@@ -90,7 +112,6 @@ body {
 
 .code-snippet {
   position: absolute;
-  font-family: 'Courier New', Courier, monospace;
   opacity: 0;
 }
 
@@ -119,29 +140,7 @@ body {
 .code-23 { left: 10.6125%; top: 34.7993%; font-size: 1.2185rem; color: rgba(255, 77, 0, 0.2); transform: translateX(10.8163%) translateY(30.8603%); }
 .code-24 { left: 27.2424%; top: 92.54%; font-size: 1.05146rem; color: rgba(255, 255, 255, 0.1); transform: translateX(26.9635%) translateY(82.1378%); }
 
-.space-mono-regular {
-  font-family: "Space Mono", monospace;
-  font-weight: 400;
-  font-style: normal;
-}
 
-.space-mono-bold {
-  font-family: "Space Mono", monospace;
-  font-weight: 700;
-  font-style: normal;
-}
-
-.space-mono-regular-italic {
-  font-family: "Space Mono", monospace;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.space-mono-bold-italic {
-  font-family: "Space Mono", monospace;
-  font-weight: 700;
-  font-style: italic;
-}
 
 @font-face {
     font-family: 'Seasons', 'serif';
@@ -288,7 +287,6 @@ body {
   margin: 0 auto;
   padding-top: 0;
   border: 1px solid var(--white-60);
-  font-family: 'Courier New', Courier, monospace;
   font-size: 12px;
   color: var(--white-70);
   position: relative;
@@ -468,7 +466,6 @@ body {
   padding: 0 24px;
   background: var(--brand-accent);
   color: white;
-  font-family: 'Courier New', Courier, monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -552,7 +549,6 @@ body {
 }
 
 .benefit-item span {
-  font-family: 'Courier New', Courier, monospace;
   font-size: 12px;
 }
 
@@ -791,7 +787,6 @@ body {
 }
 
 .protocol-description {
-  font-family: 'Courier New', Courier, monospace;
   font-size: 20px;
   text-align: center;
   margin-bottom: 0;
@@ -1029,7 +1024,6 @@ body {
 }
 
 .company-name {
-  font-family: 'Courier New', Courier, monospace;
   color: white;
   white-space: nowrap;
   overflow: hidden;
@@ -1500,7 +1494,6 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Courier New', Courier, monospace;
   font-size: 12px;
   color: var(--white-50);
   background: none;
@@ -1622,7 +1615,6 @@ body {
 }
 
 .footer-copyright {
-  font-family: 'Courier New', Courier, monospace;
   font-size: 12px;
   color: var(--white-50);
   text-align: center;

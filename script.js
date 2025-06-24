@@ -51,27 +51,107 @@ document.addEventListener('DOMContentLoaded', function () {
     let value = 50000;
     communityHeader.textContent = value.toLocaleString();
     function incrementRandomly() {
-      const increment = Math.floor(Math.random() * 4) + 1;
+      const increment = Math.floor(Math.random() * 2) + 1;
       let target = value + increment;
       let step = () => {
         value++;
         communityHeader.textContent = value.toLocaleString();
         if (value < target) {
-          setTimeout(step, 20); // Fast animation for each digit
+          setTimeout(step, 10); // Fast animation for each digit
         } else {
-          const delay = Math.random() * 1990 + 10;
+          const delay = Math.random() * 1990 + 5;
           setTimeout(incrementRandomly, delay);
         }
       };
       step();
     }
-    setTimeout(incrementRandomly, Math.random() * 1990 + 10);
+    setTimeout(incrementRandomly, Math.random() * 1990 + 5);
   }
-});
 
-// Typewriter animation for protocol-title (fixed 'T' with dynamic suffix)
-(function() {
-  const suffixes = ["ENSOR", "ERMINAL", "OMORROW", "ACTICAL", "ECH"];
+  // Stat-item hover logic
+  const statItems = document.querySelectorAll('.stat-item');
+
+  // Define the words for each stat-item (by index)
+  const statWords = [
+    ["FOLLOWERS", "FOCUS", "FORWARD", "FIREWALL", "FILES"], // 1st stat-item
+    ["HACKATHONS", "HOSTS", "HASHES", "HUBS", "HACKING"],   // 2nd stat-item (example)
+    ["RESOURCES", "REGISTRY", "ROUTERS", "ROUTINES", "RAIDS"],    // 3rd stat-item (example)
+    ["COUNTRIES", "CLUSTERS", "CORES", "CONSOLES", "CYPHER"]         // 4th stat-item (example)
+  ];
+
+  statItems.forEach((item, idx) => {
+    const desc = item.querySelector('.stat-description');
+    const label = item.querySelector('.stat-label');
+    if (!desc || !label) return;
+    const originalDesc = desc.textContent;
+    const originalLabel = label.textContent;
+    const words = statWords[idx] || [originalDesc];
+
+    let hoverActive = false;
+    let timeoutIds = [];
+
+    function setLabelFromDesc(descText) {
+      label.textContent = descText.slice(0,2).toUpperCase();
+    }
+
+    function randomizeWords() {
+      // Pick a random number of words to show (between 1 and all, but not always all)
+      const numWords = Math.floor(Math.random() * (words.length - 1)) + 1;
+      // Shuffle the words array
+      const shuffled = words.slice().sort(() => Math.random() - 0.5);
+      // Always start with the original word
+      let sequence = [originalDesc];
+      // Add up to numWords random words (excluding the original if possible)
+      let i = 0;
+      while (sequence.length < numWords + 1 && i < shuffled.length) {
+        if (shuffled[i] !== originalDesc) sequence.push(shuffled[i]);
+        i++;
+      }
+      // Randomize the order after the first
+      const first = sequence[0];
+      const rest = sequence.slice(1).sort(() => Math.random() - 0.5);
+      return [first, ...rest];
+    }
+
+    function onHover() {
+      if (hoverActive) return;
+      hoverActive = true;
+      const sequence = randomizeWords();
+      let step = 0;
+      function showNext() {
+        if (!hoverActive) return;
+        if (step < sequence.length) {
+          desc.textContent = sequence[step];
+          setLabelFromDesc(sequence[step]);
+          step++;
+          timeoutIds.push(setTimeout(showNext, 500));
+        } else {
+          // After last, revert to original
+          timeoutIds.push(setTimeout(() => {
+            desc.textContent = originalDesc;
+            setLabelFromDesc(originalDesc);
+            hoverActive = false;
+          }, 500));
+        }
+      }
+      showNext();
+    }
+
+    function onLeave() {
+      hoverActive = false;
+      timeoutIds.forEach(id => clearTimeout(id));
+      timeoutIds = [];
+      desc.textContent = originalDesc;
+      setLabelFromDesc(originalDesc);
+    }
+
+    item.addEventListener('mouseenter', onHover);
+    item.addEventListener('mouseleave', onLeave);
+  });
+
+  // === Typewriter effect for protocol-title ===
+  const suffixes = ["ENSOR","ACTICAL", "ERMINAL", "OMORROW", "ECH"];
+  const mainEl = document.querySelector('.typewriter-main');
   const suffixEl = document.querySelector('.typewriter-suffix');
   const cursorEl = document.querySelector('.typewriter-cursor');
   let suffixIndex = 0;
@@ -110,5 +190,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }, 500);
 
-  type();
-})();
+  // Start typewriter effect
+  if (mainEl && suffixEl && cursorEl) {
+    suffixEl.textContent = '';
+    type();
+  }
+});
