@@ -1,3 +1,4 @@
+
 :root {
   --brand-accent: #FF4D00;
   --brand-accent-rgb: 255, 77, 0;
@@ -728,12 +729,13 @@ body {
 }
 
 .community-header {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   font-size: 20px;
   text-align: center;
   padding: 0 16px;
   position: relative;
   z-index: 10;
+  font-weight: lighter;
 }
 
 @media (max-width: 768px) {
@@ -759,12 +761,16 @@ body {
 }
 
 .protocol-title {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   font-size: 50px;
   margin: 80px 0 24px;
   position: relative;
   z-index: 10;
   opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
 }
 
 @media (max-width: 768px) {
@@ -774,11 +780,14 @@ body {
 }
 
 .protocol-main {
-  margin-right: 8px;
+  font-size: inherit;
+  font-weight: 500;
+  margin-right: .5rem;
 }
 
 .protocol-sub {
-  color: var(--white-70);
+  margin-left: 0;
+  color: #ffffffb3;
 }
 
 .protocol-description {
