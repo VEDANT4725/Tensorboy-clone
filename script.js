@@ -45,4 +45,70 @@ document.addEventListener('DOMContentLoaded', function () {
   animateCount('hackathons-count', 50, 2000);
   animateCount('resources-count', 500, 2000);
   animateCount('countries-count', 15, 2000);
+
+  const communityHeader = document.querySelector('.community-header .highlight');
+  if (communityHeader) {
+    let value = 50000;
+    communityHeader.textContent = value.toLocaleString();
+    function incrementRandomly() {
+      const increment = Math.floor(Math.random() * 4) + 1;
+      let target = value + increment;
+      let step = () => {
+        value++;
+        communityHeader.textContent = value.toLocaleString();
+        if (value < target) {
+          setTimeout(step, 20); // Fast animation for each digit
+        } else {
+          const delay = Math.random() * 1990 + 10;
+          setTimeout(incrementRandomly, delay);
+        }
+      };
+      step();
+    }
+    setTimeout(incrementRandomly, Math.random() * 1990 + 10);
+  }
 });
+
+// Typewriter animation for protocol-title (fixed 'T' with dynamic suffix)
+(function() {
+  const suffixes = ["ENSOR", "ERMINAL", "OMORROW", "ACTICAL", "ECH"];
+  const suffixEl = document.querySelector('.typewriter-suffix');
+  const cursorEl = document.querySelector('.typewriter-cursor');
+  let suffixIndex = 0;
+  let charIndex = 0;
+  let typing = true;
+
+  function type() {
+    if (!suffixEl) return;
+    const suffix = suffixes[suffixIndex];
+    if (typing) {
+      if (charIndex < suffix.length) {
+        suffixEl.textContent += suffix[charIndex];
+        charIndex++;
+        setTimeout(type, 90);
+      } else {
+        typing = false;
+        setTimeout(type, 1200);
+      }
+    } else {
+      if (charIndex > 0) {
+        suffixEl.textContent = suffix.slice(0, charIndex - 1);
+        charIndex--;
+        setTimeout(type, 50);
+      } else {
+        typing = true;
+        suffixIndex = (suffixIndex + 1) % suffixes.length;
+        setTimeout(type, 400);
+      }
+    }
+  }
+
+  // Blinking cursor
+  setInterval(() => {
+    if (cursorEl) {
+      cursorEl.style.opacity = cursorEl.style.opacity === '0' ? '1' : '0';
+    }
+  }, 500);
+
+  type();
+})();
