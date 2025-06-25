@@ -10,6 +10,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div id="loader-overlay">
+    <div class="loader-content">
+      <h1 class="loader-title">T.P*</h1>
+      <div class="loader-console">
+        <div class="loader-line loader-boot" id="loader-boot">&gt; BOOT SEQUENCE INITIATED</div>
+        <div class="loader-line loader-cmd"><span class="loader-cmd-arrow" id="loader-cmd-arrow">&gt;</span></div>
+      </div>
+    </div>
+  </div>
   <div id="root">
     <div role="region" aria-label="Notifications (F8)" tabindex="-1" class="notifications-region">
       <ol class="notifications-list"></ol>
@@ -445,7 +454,7 @@
         <div class="footer-section">
           <div class="footer-buttons">
             <div class="button-group">
-              <button class="lore-button">
+              <a href="#" class="lore-button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text">
                   <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
                   <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
@@ -453,29 +462,29 @@
                   <path d="M16 13H8"></path>
                   <path d="M16 17H8"></path>
                 </svg>
-                <span class="glitch-text" data-text="ACCESS PROTOCOL LOGS">ACCESS PROTOCOL LOGS</span>
+                <span>ACCESS PROTOCOL LOGS</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock">
                   <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-              </button>
-              <button class="protocol-button">
+              </a>
+              <a href="#" class="protocol-button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-key">
                   <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"></path>
                   <path d="m21 2-9.6 9.6"></path>
                   <circle cx="7.5" cy="15.5" r="5.5"></circle>
                 </svg>
-                <span class="glitch-text" data-text="PROTOCOL KEYS">PROTOCOL KEYS</span>
-              </button>
+                <span>PROTOCOL KEYS</span>
+              </a>
             </div>
             <div class="insider-button-container">
-              <button class="insider-button">
+              <a href="#" class="insider-button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal">
                   <polyline points="4 17 10 11 4 5"></polyline>
                   <line x1="12" x2="20" y1="19" y2="19"></line>
                 </svg>
-                <span class="glitch-text" data-text="INSIDER MODE">INSIDER MODE</span>
-              </button>
+                <span>INSIDER MODE</span>
+              </a>
             </div>
           </div>
           <div class="social-icons-container">
