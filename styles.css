@@ -1,4 +1,3 @@
-
 :root {
   --brand-accent: #FF4D00;
   --brand-accent-rgb: 255, 77, 0;
@@ -15,10 +14,37 @@
   --black-50: rgba(0, 0, 0, 0.5);
   --black-80: rgba(0, 0, 0, 0.8);
 }
+.space-mono-regular {
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.space-mono-bold {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.space-mono-regular-italic {
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.space-mono-bold-italic {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Seasons', 'serif';
+  src: url("./fonts/theseasons-reg.otf");
+}
 
 body {
   margin: 0;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   color: white;
   background-color: black;
 }
@@ -90,7 +116,7 @@ body {
 
 .code-snippet {
   position: absolute;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   opacity: 0;
 }
 
@@ -119,34 +145,8 @@ body {
 .code-23 { left: 10.6125%; top: 34.7993%; font-size: 1.2185rem; color: rgba(255, 77, 0, 0.2); transform: translateX(10.8163%) translateY(30.8603%); }
 .code-24 { left: 27.2424%; top: 92.54%; font-size: 1.05146rem; color: rgba(255, 255, 255, 0.1); transform: translateX(26.9635%) translateY(82.1378%); }
 
-.space-mono-regular {
-  font-family: "Space Mono", monospace;
-  font-weight: 400;
-  font-style: normal;
-}
 
-.space-mono-bold {
-  font-family: "Space Mono", monospace;
-  font-weight: 700;
-  font-style: normal;
-}
 
-.space-mono-regular-italic {
-  font-family: "Space Mono", monospace;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.space-mono-bold-italic {
-  font-family: "Space Mono", monospace;
-  font-weight: 700;
-  font-style: italic;
-}
-
-@font-face {
-    font-family: 'Seasons', 'serif';
-    src: url("./fonts/theseasons-reg.otf");
-}
 
 .main-container {
   min-height: 100vh;
@@ -288,7 +288,7 @@ body {
   margin: 0 auto;
   padding-top: 0;
   border: 1px solid var(--white-60);
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   font-size: 12px;
   color: var(--white-70);
   position: relative;
@@ -468,7 +468,7 @@ body {
   padding: 0 24px;
   background: var(--brand-accent);
   color: white;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -552,7 +552,7 @@ body {
 }
 
 .benefit-item span {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Space Mono";
   font-size: 12px;
 }
 
@@ -658,7 +658,7 @@ body {
 }
 
 .stat-description {
-  font-family: monospace;
+  font-family: "Space Mono";
   font-size: 0.625rem; /* Tailwind's text-[10px] = 0.625rem or 10px */
   color: rgba(255, 255, 255, 0.4);
   margin-top: 0.25rem; /* Tailwind's mt-1 = 0.25rem or 4px */
@@ -791,7 +791,7 @@ body {
 }
 
 .protocol-description {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   font-size: 20px;
   text-align: center;
   margin-bottom: 0;
@@ -1029,7 +1029,7 @@ body {
 }
 
 .company-name {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   color: white;
   white-space: nowrap;
   overflow: hidden;
@@ -1462,61 +1462,78 @@ body {
 
 .footer-buttons {
   display: flex;
-  width: 100%;
-  flex-direction: column;
+  width: 95%;
+  flex-direction: row;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: 16px;
   padding-left: 3.5rem;
   padding-right: 3.5rem;
   padding-top: 2rem;
+  gap: 0;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 768px) {
   .footer-buttons {
-    flex-direction: row;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
   }
 }
 
 .button-group {
   display: flex;
-  
+  gap: 40px;
 }
 
-/* @media (min-width: 768px) {
-  .button-group {
-    gap: 40px;
-  }
-} */
-
-@media (max-width: 768px) {
-  .button-group {
-    margin-bottom: 16px;
-  }
+.insider-button-container {
+  display: flex;
+  align-items: flex-start;
 }
 
 .lore-button, .protocol-button, .insider-button {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   font-size: 12px;
   color: var(--white-50);
   background: none;
   border: none;
   transition: color 0.3s;
   cursor: pointer;
+  text-decoration: none;
+  box-shadow: none;
+  outline: none;
 }
 
-.lore-button:hover, .protocol-button:hover, .insider-button:hover {
+.lore-button svg, .protocol-button svg, .insider-button svg {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.lore-button span, .protocol-button span, .insider-button span {
+  display: inline-block;
+}
+
+.lore-button:hover span, .protocol-button:hover span, .insider-button:hover span {
   color: var(--brand-accent);
+  animation: shake-xy 0.4s linear infinite;
 }
 
-@media (max-width: 768px) {
-  .insider-button-container {
-    margin-top: 16px;
-  }
+@keyframes shake-xy {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-2px, 2px); }
+  20% { transform: translate(2px, -2px); }
+  30% { transform: translate(-2px, -2px); }
+  40% { transform: translate(2px, 2px); }
+  50% { transform: translate(-2px, 2px); }
+  60% { transform: translate(2px, -2px); }
+  70% { transform: translate(-2px, -2px); }
+  80% { transform: translate(2px, 2px); }
+  90% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0, 0); }
 }
 
 .glitch-text {
@@ -1622,7 +1639,7 @@ body {
 }
 
 .footer-copyright {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: 'Space Mono';
   font-size: 12px;
   color: var(--white-50);
   text-align: center;
@@ -1632,4 +1649,117 @@ body {
 
 .footer-copyright div {
   display: inline-block;
+}
+
+#loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+}
+#loader-overlay.hide {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+.loader-content {
+  text-align: center;
+}
+.loader-title {
+  color: #fff;
+  font-size: 6.5rem;
+  letter-spacing: 0.2em;
+  font-family: 'Space Mono';
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  user-select: none;
+}
+#loader-cursor {
+  display: inline-block;
+  width: 1ch;
+  animation: loader-blink 0.6s steps(1) infinite;
+}
+@keyframes loader-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.loader-desc {
+  color: #bdbdbd;
+  font-size: 1rem;
+  font-family: 'Space Mono';
+  letter-spacing: 0.05em;
+  opacity: 0.5;
+  margin-top: 1.5rem;
+  transition: opacity 0.2s;
+  min-height: 1.5em;
+}
+.loader-console {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 auto;
+  max-width: 90vw;
+}
+.loader-line {
+  font-family: 'Space Mono';
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  opacity: 0.8;
+}
+.loader-boot {
+  color: #888;
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin-left: 0.1em;
+}
+.loader-cmd {
+  font-size: 0.7rem;
+  margin-left: 0.1em;
+  display: flex;
+  align-items: center;
+}
+.loader-cmd-arrow {
+  color: #27c93f;
+  font-weight: bold;
+  font-size: 0.7rem;
+}
+.loader-cmd-cursor {
+  color: #fff;
+  font-size:0.7rem;
+  display: inline-block;
+  width: 1ch;
+  animation: loader-blink 0.6s steps(1) infinite;
+}
+.loader-title-cursor {
+  font-size: 5.5rem;
+  font-family: 'Space Mono';
+  font-weight: 400;
+  color: #fff;
+  display: inline-block;
+  width: 1ch;
+  animation: loader-blink 0.6s steps(1) infinite;
+  vertical-align: bottom;
+}
+.lore-button:hover svg,
+.protocol-button:hover svg,
+.insider-button:hover svg {
+  stroke: var(--brand-accent);
+}
+.insider-button {
+  font-family: 'Space Mono';
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.insider-button span {
+  font-weight: 400;
+  letter-spacing: normal;
 }
