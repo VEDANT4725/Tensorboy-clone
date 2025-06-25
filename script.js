@@ -186,3 +186,171 @@ document.addEventListener('DOMContentLoaded', function () {
 
   type();
 })();
+
+// Stat-item hover random description/label logic
+(function() {
+  // Define the words for each stat-item
+  const statConfigs = [
+    {
+      defaultDesc: 'FOLLOWERS',
+      defaultLabel: 'FO',
+      words: ['FILES', 'FOCUS', 'FORWARD', 'FIREWALL', 'FOLLOWERS']
+    },
+    {
+      defaultDesc: 'HACKATHONS',
+      defaultLabel: 'HA',
+      words: ['HACKATHONS', 'HUBS', 'HACKING', 'HOSTS', 'HASHES']
+    },
+    {
+      defaultDesc: 'RESOURCES',
+      defaultLabel: 'RE',
+      words: ['RESOURCES', 'REGISTRY', 'ROUTERS', 'ROUTINES', 'RAIDS']
+    },
+    {
+      defaultDesc: 'COUNTRIES',
+      defaultLabel: 'CO',
+      words: ['COUNTRIES', 'CYPHER', 'CORES', 'CONSOLES', 'CLUSTERS']
+    }
+  ];
+
+  document.querySelectorAll('.stat-item').forEach((item, idx) => {
+    const config = statConfigs[idx] || statConfigs[0];
+    const descEl = item.querySelector('.stat-description');
+    const labelEl = item.querySelector('.stat-label');
+    if (!descEl || !labelEl) return;
+    let interval = null;
+    let timeout = null;
+    let running = false;
+    let lastWord = config.defaultDesc;
+
+    function randomWord(exclude) {
+      const pool = config.words.filter(w => w !== exclude);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function setDescAndLabel(word) {
+      descEl.textContent = word;
+      labelEl.textContent = word.slice(0,2).toUpperCase();
+    }
+
+    function startRandomizing() {
+      if (running) return;
+      running = true;
+      let changes = Math.floor(Math.random() * 3) + 2; // 2-4 changes
+      let count = 0;
+      function change() {
+        let word = randomWord(lastWord);
+        setDescAndLabel(word);
+        lastWord = word;
+        count++;
+        if (count < changes) {
+          interval = setTimeout(change, 500 + Math.random() * 200); // 500-700ms
+        } else {
+          timeout = setTimeout(() => {
+            setDescAndLabel(config.defaultDesc);
+            running = false;
+          }, 350);
+        }
+      }
+      change();
+    }
+
+    function reset() {
+      clearTimeout(interval);
+      clearTimeout(timeout);
+      setDescAndLabel(config.defaultDesc);
+      running = false;
+    }
+
+    item.addEventListener('mouseenter', startRandomizing);
+    item.addEventListener('mouseleave', reset);
+  });
+})();
+
+// Loader overlay typewriter effect (command prompt style)
+(function() {
+  const overlay = document.getElementById('loader-overlay');
+  if (!overlay) return;
+  const title = overlay.querySelector('.loader-title');
+  const bootLine = document.getElementById('loader-boot');
+  const cmdArrow = document.getElementById('loader-cmd-arrow');
+
+  // Hide all lines initially
+  title.textContent = '';
+  bootLine.style.opacity = 0;
+  cmdArrow.style.opacity = 0;
+
+  // Create a single big blinking cursor and append it to the loader-title
+  let bigCursor = document.createElement('span');
+  bigCursor.className = 'loader-title-cursor';
+  bigCursor.textContent = '_';
+  bigCursor.style.opacity = 0;
+  title.appendChild(bigCursor);
+
+  // Step 1: Fade in big cursor at the correct position (centered in loader-title)
+  setTimeout(() => {
+    bigCursor.style.transition = 'opacity 70ms';
+    bigCursor.style.opacity = 0.85;
+    // Step 2: Blink big cursor only once, then type T.P*
+    function blinkOnce() {
+      bigCursor.style.opacity = 0.15;
+      setTimeout(() => {
+        bigCursor.style.opacity = 0.85;
+        setTimeout(typeTitle, 100 + Math.random() * 100);
+      }, 120 + Math.random() * 120);
+    }
+    setTimeout(blinkOnce, 200 + Math.random() * 200);
+  }, 50);
+
+  // Step 3: Type T.P* with typewriter effect and big cursor
+  function typeTitle() {
+    bigCursor.style.transition = '';
+    let mainText = 'T.P*';
+    let i = 0;
+    function type() {
+      title.textContent = mainText.slice(0, i);
+      title.appendChild(bigCursor);
+      if (i < mainText.length) {
+        i++;
+        setTimeout(type, 200 + Math.random() * 90);
+      } else {
+        title.textContent = mainText;
+        title.appendChild(bigCursor);
+        setTimeout(moveToBoot, 200 + Math.random() * 200);
+      }
+    }
+    type();
+  }
+
+  // Step 4: Print BOOT SEQUENCE INITIATED instantly
+  function moveToBoot() {
+    if (bigCursor.parentNode) bigCursor.parentNode.removeChild(bigCursor);
+    bootLine.style.opacity = 1;
+    bootLine.textContent = '> BOOT SEQUENCE INITIATED';
+    setTimeout(moveToCmd, 120 + Math.random() * 120);
+  }
+
+  // Step 5: Show command line with green > and blinking small cursor
+  function moveToCmd() {
+    cmdArrow.style.opacity = 1;
+    // Create the small cursor only now
+    let cmdCursor = document.createElement('span');
+    cmdCursor.className = 'loader-cmd-cursor';
+    cmdCursor.textContent = '_';
+    cmdCursor.style.opacity = 1;
+    cmdCursor.style.animation = 'loader-blink 0.6s steps(1) infinite';
+    document.querySelector('.loader-cmd').appendChild(cmdCursor);
+    setTimeout(() => finishLoader(cmdCursor), 10 + Math.random() * 10);
+  }
+
+  // Step 6: Instantly remove overlay
+  function finishLoader(cmdCursor) {
+    cmdCursor.style.opacity = 0;
+    overlay.classList.add('hide');
+    overlay.style.opacity = 0;
+    overlay.style.transition = 'none';
+    setTimeout(() => {
+      overlay.remove();
+    }, 0);
+  }
+})();
