@@ -1,26 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const observerOptions = {
-      threshold: 0.65,
-    };
+  const observerOptions = {
+    threshold: 0.65,
+  };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.intersectionRatio >= 0.65) {
-          entry.target.classList.add("show-on-scroll");
-          
-        } else {
-          entry.target.classList.remove("show-on-scroll");
-          
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll(".reveal-on-scroll").forEach((section) => {
-      observer.observe(section);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.intersectionRatio >= 0.65) {
+        entry.target.classList.add("show-on-scroll");
+      } else {
+        entry.target.classList.remove("show-on-scroll");
+      }
     });
-  });
+  }, observerOptions);
 
-document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll(".reveal-on-scroll").forEach((section) => {
+    observer.observe(section);
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
   function animateCount(id, end, duration) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -41,12 +39,14 @@ document.addEventListener('DOMContentLoaded', function () {
     requestAnimationFrame(animate);
   }
 
-  animateCount('followers-count', 200, 2000);
-  animateCount('hackathons-count', 50, 2000);
-  animateCount('resources-count', 500, 2000);
-  animateCount('countries-count', 15, 2000);
+  animateCount("followers-count", 200, 2000);
+  animateCount("hackathons-count", 50, 2000);
+  animateCount("resources-count", 500, 2000);
+  animateCount("countries-count", 15, 2000);
 
-  const communityHeader = document.querySelector('.community-header .highlight');
+  const communityHeader = document.querySelector(
+    ".community-header .highlight"
+  );
   if (communityHeader) {
     let value = 50000;
     communityHeader.textContent = value.toLocaleString();
@@ -68,15 +68,15 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(incrementRandomly, Math.random() * 1990 + 10);
   }
 
-  const outputLine = document.querySelector('.protocol-body .output-line');
+  const outputLine = document.querySelector(".protocol-body .output-line");
   if (outputLine) {
     const steps = [
-      { text: 'Initializing tensor protocol...', pause: 900 },
-      { text: 'Preparing secure connection...', pause: 700 },
-      { text: 'Ready for secure transmission', pause: 0 }
+      { text: "Initializing tensor protocol...", pause: 900 },
+      { text: "Preparing secure connection...", pause: 700 },
+      { text: "Ready for secure transmission", pause: 0 },
     ];
     let stepIndex = 0;
-    const prefix = '> ';
+    const prefix = "> ";
     function typeText(text, cb) {
       let i = 0;
       function typeChar() {
@@ -93,7 +93,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function deleteText(cb) {
       let i = outputLine.textContent.length - prefix.length;
       function delChar() {
-        outputLine.textContent = prefix + outputLine.textContent.slice(prefix.length, prefix.length + i);
+        outputLine.textContent =
+          prefix +
+          outputLine.textContent.slice(prefix.length, prefix.length + i);
         if (i > 0) {
           i--;
           setTimeout(delChar, 25);
@@ -105,10 +107,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function runStep() {
       const step = steps[stepIndex];
-      typeText(step.text, function() {
+      typeText(step.text, function () {
         if (stepIndex < steps.length - 1) {
-          setTimeout(function() {
-            deleteText(function() {
+          setTimeout(function () {
+            deleteText(function () {
               stepIndex++;
               runStep();
             });
@@ -119,14 +121,14 @@ document.addEventListener('DOMContentLoaded', function () {
     runStep();
   }
 
-  const commandEl = document.querySelector('.command');
+  const commandEl = document.querySelector(".command");
   if (commandEl) {
-    const commandText = 'fetch tensorboy_ai_playbook.pdf';
+    const commandText = "fetch tensorboy_ai_playbook.pdf";
     let i = 0;
-    let cursorSpan = document.createElement('span');
-    cursorSpan.className = 'terminal-blink-cursor';
-    cursorSpan.textContent = '|';
-    commandEl.textContent = '';
+    let cursorSpan = document.createElement("span");
+    cursorSpan.className = "terminal-blink-cursor";
+    cursorSpan.textContent = "|";
+    commandEl.textContent = "";
     commandEl.appendChild(cursorSpan);
     function typeChar() {
       if (i < commandText.length) {
@@ -138,16 +140,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     typeChar();
     setInterval(() => {
-      cursorSpan.style.visibility = cursorSpan.style.visibility === 'hidden' ? 'visible' : 'hidden';
+      cursorSpan.style.visibility =
+        cursorSpan.style.visibility === "hidden" ? "visible" : "hidden";
     }, 500);
   }
 });
 
 // Typewriter animation for protocol-title (fixed 'T' with dynamic suffix)
-(function() {
+(function () {
   const suffixes = ["ENSOR", "ERMINAL", "OMORROW", "ACTICAL", "ECH"];
-  const suffixEl = document.querySelector('.typewriter-suffix');
-  const cursorEl = document.querySelector('.typewriter-cursor');
+  const suffixEl = document.querySelector(".typewriter-suffix");
+  const cursorEl = document.querySelector(".typewriter-cursor");
   let suffixIndex = 0;
   let charIndex = 0;
   let typing = true;
@@ -180,7 +183,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Blinking cursor
   setInterval(() => {
     if (cursorEl) {
-      cursorEl.style.opacity = cursorEl.style.opacity === '0' ? '1' : '0';
+      cursorEl.style.opacity = cursorEl.style.opacity === "0" ? "1" : "0";
     }
   }, 500);
 
@@ -188,35 +191,35 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // Stat-item hover random description/label logic
-(function() {
+(function () {
   // Define the words for each stat-item
   const statConfigs = [
     {
-      defaultDesc: 'FOLLOWERS',
-      defaultLabel: 'FO',
-      words: ['FILES', 'FOCUS', 'FORWARD', 'FIREWALL', 'FOLLOWERS']
+      defaultDesc: "FOLLOWERS",
+      defaultLabel: "FO",
+      words: ["FILES", "FOCUS", "FORWARD", "FIREWALL", "FOLLOWERS"],
     },
     {
-      defaultDesc: 'HACKATHONS',
-      defaultLabel: 'HA',
-      words: ['HACKATHONS', 'HUBS', 'HACKING', 'HOSTS', 'HASHES']
+      defaultDesc: "HACKATHONS",
+      defaultLabel: "HA",
+      words: ["HACKATHONS", "HUBS", "HACKING", "HOSTS", "HASHES"],
     },
     {
-      defaultDesc: 'RESOURCES',
-      defaultLabel: 'RE',
-      words: ['RESOURCES', 'REGISTRY', 'ROUTERS', 'ROUTINES', 'RAIDS']
+      defaultDesc: "RESOURCES",
+      defaultLabel: "RE",
+      words: ["RESOURCES", "REGISTRY", "ROUTERS", "ROUTINES", "RAIDS"],
     },
     {
-      defaultDesc: 'COUNTRIES',
-      defaultLabel: 'CO',
-      words: ['COUNTRIES', 'CYPHER', 'CORES', 'CONSOLES', 'CLUSTERS']
-    }
+      defaultDesc: "COUNTRIES",
+      defaultLabel: "CO",
+      words: ["COUNTRIES", "CYPHER", "CORES", "CONSOLES", "CLUSTERS"],
+    },
   ];
 
-  document.querySelectorAll('.stat-item').forEach((item, idx) => {
+  document.querySelectorAll(".stat-item").forEach((item, idx) => {
     const config = statConfigs[idx] || statConfigs[0];
-    const descEl = item.querySelector('.stat-description');
-    const labelEl = item.querySelector('.stat-label');
+    const descEl = item.querySelector(".stat-description");
+    const labelEl = item.querySelector(".stat-label");
     if (!descEl || !labelEl) return;
     let interval = null;
     let timeout = null;
@@ -224,13 +227,13 @@ document.addEventListener('DOMContentLoaded', function () {
     let lastWord = config.defaultDesc;
 
     function randomWord(exclude) {
-      const pool = config.words.filter(w => w !== exclude);
+      const pool = config.words.filter((w) => w !== exclude);
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
     function setDescAndLabel(word) {
       descEl.textContent = word;
-      labelEl.textContent = word.slice(0,2).toUpperCase();
+      labelEl.textContent = word.slice(0, 2).toUpperCase();
     }
 
     function startRandomizing() {
@@ -262,34 +265,34 @@ document.addEventListener('DOMContentLoaded', function () {
       running = false;
     }
 
-    item.addEventListener('mouseenter', startRandomizing);
-    item.addEventListener('mouseleave', reset);
+    item.addEventListener("mouseenter", startRandomizing);
+    item.addEventListener("mouseleave", reset);
   });
 })();
 
 // Loader overlay typewriter effect (command prompt style)
-(function() {
-  const overlay = document.getElementById('loader-overlay');
+(function () {
+  const overlay = document.getElementById("loader-overlay");
   if (!overlay) return;
-  const title = overlay.querySelector('.loader-title');
-  const bootLine = document.getElementById('loader-boot');
-  const cmdArrow = document.getElementById('loader-cmd-arrow');
+  const title = overlay.querySelector(".loader-title");
+  const bootLine = document.getElementById("loader-boot");
+  const cmdArrow = document.getElementById("loader-cmd-arrow");
 
   // Hide all lines initially
-  title.textContent = '';
+  title.textContent = "";
   bootLine.style.opacity = 0;
   cmdArrow.style.opacity = 0;
 
   // Create a single big blinking cursor and append it to the loader-title
-  let bigCursor = document.createElement('span');
-  bigCursor.className = 'loader-title-cursor';
-  bigCursor.textContent = '_';
+  let bigCursor = document.createElement("span");
+  bigCursor.className = "loader-title-cursor";
+  bigCursor.textContent = "_";
   bigCursor.style.opacity = 0;
   title.appendChild(bigCursor);
 
   // Step 1: Fade in big cursor at the correct position (centered in loader-title)
   setTimeout(() => {
-    bigCursor.style.transition = 'opacity 70ms';
+    bigCursor.style.transition = "opacity 70ms";
     bigCursor.style.opacity = 0.85;
     // Step 2: Blink big cursor only once, then type T.P*
     function blinkOnce() {
@@ -304,8 +307,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Step 3: Type T.P* with typewriter effect and big cursor
   function typeTitle() {
-    bigCursor.style.transition = '';
-    let mainText = 'T.P*';
+    bigCursor.style.transition = "";
+    let mainText = "T.P*";
     let i = 0;
     function type() {
       title.textContent = mainText.slice(0, i);
@@ -326,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function moveToBoot() {
     if (bigCursor.parentNode) bigCursor.parentNode.removeChild(bigCursor);
     bootLine.style.opacity = 1;
-    bootLine.textContent = '> BOOT SEQUENCE INITIATED';
+    bootLine.textContent = "> BOOT SEQUENCE INITIATED";
     setTimeout(moveToCmd, 120 + Math.random() * 120);
   }
 
@@ -334,23 +337,33 @@ document.addEventListener('DOMContentLoaded', function () {
   function moveToCmd() {
     cmdArrow.style.opacity = 1;
     // Create the small cursor only now
-    let cmdCursor = document.createElement('span');
-    cmdCursor.className = 'loader-cmd-cursor';
-    cmdCursor.textContent = '_';
+    let cmdCursor = document.createElement("span");
+    cmdCursor.className = "loader-cmd-cursor";
+    cmdCursor.textContent = "_";
     cmdCursor.style.opacity = 1;
-    cmdCursor.style.animation = 'loader-blink 0.6s steps(1) infinite';
-    document.querySelector('.loader-cmd').appendChild(cmdCursor);
+    cmdCursor.style.animation = "loader-blink 0.6s steps(1) infinite";
+    document.querySelector(".loader-cmd").appendChild(cmdCursor);
     setTimeout(() => finishLoader(cmdCursor), 10 + Math.random() * 10);
   }
 
   // Step 6: Instantly remove overlay
   function finishLoader(cmdCursor) {
     cmdCursor.style.opacity = 0;
-    overlay.classList.add('hide');
+    overlay.classList.add("hide");
     overlay.style.opacity = 0;
-    overlay.style.transition = 'none';
+    overlay.style.transition = "none";
     setTimeout(() => {
       overlay.remove();
     }, 0);
   }
 })();
+
+// Initialize Lenis
+const lenis = new Lenis({
+  autoRaf: true,
+});
+
+// Listen for the scroll event and log the event data
+lenis.on("scroll", (e) => {
+  console.log(e);
+});
